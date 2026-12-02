@@ -32,8 +32,7 @@
     </nav>
 
     <div class="container-fluid page-body-wrapper">
-      <% var sidebarRole = 'admin'; var activePage = '/admin/crypto-withdrawals'; %>
-      <%- include('./partials/dashboard-sidebar') %>
+      <%- include('./partials/dashboard-sidebar', { sidebarRole: 'admin', activePage: '/admin/crypto-withdrawals' }) %>
       <div class="main-panel">
         <div class="content-wrapper">
           <div class="row">

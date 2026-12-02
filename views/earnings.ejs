@@ -60,8 +60,7 @@
     <!-- partial -->
     <div class="container-fluid page-body-wrapper">
     
-      <% var sidebarRole = 'user'; var activePage = '/earnings'; %>
-      <%- include('./partials/dashboard-sidebar') %>
+      <%- include('./partials/dashboard-sidebar', { sidebarRole: 'user', activePage: '/earnings' }) %>
       <!-- partial -->
       <div class="main-panel">
         <div class="content-wrapper">
