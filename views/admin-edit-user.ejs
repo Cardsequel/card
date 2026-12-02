@@ -42,7 +42,7 @@
 
     <div class="container-fluid page-body-wrapper">
       <% var sidebarRole = 'admin'; var activePage = '/admin/users'; %>
-      <% include ./partials/dashboard-sidebar %>
+      <%- include('./partials/dashboard-sidebar') %>
 
       <div class="main-panel">
         <div class="content-wrapper">
@@ -286,7 +286,7 @@
       });
     }());
   </script>
-  <% include ./partials/chat %>
+  <%- include('./partials/chat') %>
 </body>
 
 </html>

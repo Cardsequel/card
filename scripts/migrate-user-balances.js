@@ -1,4 +1,5 @@
 const mongoose = require('mongoose');
+mongoose.set('strictQuery', true);
 const { parseAmount } = require('../utils/amounts');
 
 const fields = [
@@ -13,10 +14,10 @@ const applyChanges = process.argv.includes('--apply');
 async function migrate() {
   const { mongoURI } = require('../config/keys');
   if (!mongoURI) {
-    throw new Error('MongoDB URI is not configured in config/keys.js.');
+    throw new Error('MongoDB URI is not configured. Set MONGO_URI or MONGODB_URI.');
   }
 
-  await mongoose.connect(mongoURI, { useNewUrlParser: true });
+  await mongoose.connect(mongoURI);
 
   const collection = mongoose.connection.collection('users');
   const projection = { _id: 1 };

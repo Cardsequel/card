@@ -328,12 +328,12 @@ router.post('/login', (req, res, next) => {
       return res.redirect('/users/login');
     }
 
+    const returnTo = req.session.returnTo;
+    delete req.session.returnTo;
     return req.logIn(user, loginError => {
       if (loginError) {
         return next(loginError);
       }
-      const returnTo = req.session.returnTo;
-      delete req.session.returnTo;
       if (typeof returnTo === 'string') {
         try {
           const destination = new URL(returnTo, 'http://localhost');
@@ -350,10 +350,15 @@ router.post('/login', (req, res, next) => {
 });
 
 // Logout
-router.get('/logout', (req, res) => {
-  req.logout();
-  req.flash('success_msg', 'You are logged out');
-  res.redirect('/users/login');
+router.get('/logout', (req, res, next) => {
+  req.logout(error => {
+    if (error) {
+      return next(error);
+    }
+
+    req.flash('success_msg', 'You are logged out');
+    return res.redirect('/users/login');
+  });
 });
 
 module.exports = router;

@@ -49,7 +49,7 @@
 
     <div class="container-fluid page-body-wrapper">
       <% var sidebarRole = 'user'; var activePage = ''; %>
-      <% include ./partials/dashboard-sidebar %>
+      <%- include('./partials/dashboard-sidebar') %>
 
       <div class="main-panel">
         <div class="content-wrapper">
@@ -89,7 +89,7 @@
   <script src="/js/todolist.js"></script>
   <script src="/js/dashboard.js"></script>
   <script src="/js/Chart.roundedBarCharts.js"></script>
-  <% include ./partials/chat %>
+  <%- include('./partials/chat') %>
 </body>
 
 </html>

@@ -16,18 +16,24 @@
       aspect-ratio: 1.75;
       overflow: hidden;
       border-radius: 14px;
-      background: #6eeb9d;
+      background: #fff;
       box-shadow: 0 12px 30px rgba(32, 40, 51, .16);
       color: #111;
     }
+    .top-up-card__face {
+      position: relative;
+      height: 77%;
+      background: #6eeb9d;
+    }
     .top-up-card__chip {
       position: absolute;
-      top: 38%;
+      top: 50%;
       right: 10%;
       display: grid;
       grid-template-columns: 1fr 1fr;
       width: 48px;
       height: 36px;
+      transform: translateY(-50%);
       overflow: hidden;
       border: 1px solid #9aa19c;
       border-radius: 7px;
@@ -75,6 +81,7 @@
       height: 23%;
       align-items: center;
       padding: 8px 24px;
+      box-sizing: border-box;
       background: #fff;
     }
     .top-up-card__expiry {
@@ -115,7 +122,7 @@
 
     <div class="container-fluid page-body-wrapper">
       <% var sidebarRole = 'user'; var activePage = '/card-top-up'; %>
-      <% include ./partials/dashboard-sidebar %>
+      <%- include('./partials/dashboard-sidebar') %>
 
       <div class="main-panel">
         <div class="content-wrapper">
@@ -152,14 +159,16 @@
                   <div class="card-body">
                     <h4 class="card-title">Your card</h4>
                     <div class="top-up-card" role="img" aria-label="Card ending in <%= card.number.slice(-4) %>, <%= card.type || 'card type not assigned' %>, cardholder <%= card.holder %>">
-                      <span class="top-up-card__chip" aria-hidden="true"></span>
-                      <div class="top-up-card__details">
-                        <% if (card.type) { %>
-                          <span class="top-up-card__label"><%= card.type %></span>
-                        <% } %>
-                        <span class="top-up-card__number"><%= card.number %></span>
-                        <span class="top-up-card__label">Cardholder</span>
-                        <span class="top-up-card__holder"><%= card.holder %></span>
+                      <div class="top-up-card__face">
+                        <span class="top-up-card__chip" aria-hidden="true"></span>
+                        <div class="top-up-card__details">
+                          <% if (card.type) { %>
+                            <span class="top-up-card__label"><%= card.type %></span>
+                          <% } %>
+                          <span class="top-up-card__number"><%= card.number %></span>
+                          <span class="top-up-card__label">Cardholder</span>
+                          <span class="top-up-card__holder"><%= card.holder %></span>
+                        </div>
                       </div>
                       <div class="top-up-card__base">
                         <span>
@@ -248,6 +257,6 @@
   <script src="/js/off-canvas.js"></script>
   <script src="/js/hoverable-collapse.js"></script>
   <script src="/js/template.js"></script>
-  <% include ./partials/chat %>
+  <%- include('./partials/chat') %>
 </body>
 </html>

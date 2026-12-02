@@ -75,7 +75,16 @@ and access-control requirements relevant to your service.
 
 ### MongoDB
 
-Open "config/keys.js" and add your MongoDB URI, local or Atlas
+Set `MONGO_URI` (or `MONGODB_URI`) in the server environment, or create a
+`.env` file in the project root based on `.env.example`:
+
+```sh
+cp .env.example .env
+```
+
+The app loads `.env` at startup. Do not commit `.env` or database passwords into
+`config/keys.js`. Special characters in the MongoDB username or password must
+be URL-encoded.
 
 ### Admin access
 

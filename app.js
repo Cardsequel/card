@@ -1,6 +1,7 @@
 const express = require('express');
 const expressLayouts = require('express-ejs-layouts');
 const mongoose = require('mongoose');
+mongoose.set('strictQuery', true);
 const path = require('path');
 const passport = require('passport');
 const flash = require('connect-flash');
@@ -41,13 +42,13 @@ require('./config/passport')(passport);
 
 // DB Config
 const db = require('./config/keys').mongoURI;
+if (!db) {
+  throw new Error('MongoDB URI is not configured. Set MONGO_URI or MONGODB_URI in the server environment.');
+}
 
 // Connect to MongoDB
 mongoose
-  .connect(
-    db,
-    { useNewUrlParser: true }
-  )
+  .connect(db)
   .then(() => console.log('MongoDB Connected'))
   .catch(err => console.log(err));
 
