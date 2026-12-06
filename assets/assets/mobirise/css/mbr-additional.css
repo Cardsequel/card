@@ -2409,6 +2409,8 @@ a {
 }
 .cid-tueUGUeThD img {
   width: 100%;
+  aspect-ratio: 1158 / 1242;
+  object-fit: cover;
 }
 @media (min-width: 992px) {
   .cid-tueUGUeThD .text-wrapper {
@@ -2439,13 +2441,13 @@ a {
 }
 .cid-tueUHhVfYU img {
   display: block;
-  width: 80%;
-  margin: 0 auto;
+  width: 100%;
+  aspect-ratio: 1158 / 1242;
+  object-fit: cover;
 }
 @media (min-width: 768px) {
   .cid-tueUHhVfYU img {
-    height: 450px;
-    object-fit: cover;
+    height: auto;
   }
 }
 @media (min-width: 992px) {

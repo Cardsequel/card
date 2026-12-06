@@ -1,6 +1,6 @@
 const cardPlans = Object.freeze([
   Object.freeze({ id: 'rtp1', name: 'RTP1 Cash Card', priceCents: 79999, rank: 1 }),
-  Object.freeze({ id: 'rtp17', name: 'RTP17 Cash Card', priceCents: 111999, rank: 2 }),
+  Object.freeze({ id: 'rtp17', name: 'RTP17 Cash Card', priceCents: 119999, rank: 2 }),
   Object.freeze({ id: 'rtp21', name: 'RTP21 Cash Card', priceCents: 159999, rank: 3 })
 ]);
 

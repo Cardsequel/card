@@ -23,7 +23,8 @@ test('upgrade charge is the price difference and rejects same-tier or lower plan
   const rtp1 = getCardPlanByType('rtp1');
   const rtp17 = getCardPlanByType('rtp17');
 
-  assert.equal(getUpgradeAmountCents(rtp1, rtp17), 32000);
+  assert.equal(rtp17.priceCents, 119999);
+  assert.equal(getUpgradeAmountCents(rtp1, rtp17), 40000);
   assert.equal(getUpgradeAmountCents(rtp17, rtp1), null);
   assert.equal(getUpgradeAmountCents(rtp1, rtp1), null);
 });
