@@ -52,12 +52,27 @@ const v1AccountCutoff = new Date('2026-10-18T00:00:00.000Z');
 
 const publicPaths = [
   '/',
+  '/robots.txt',
+  '/sitemap.xml',
+  '/llms.txt',
   '/about',
   '/wallet',
   '/card',
   '/term-and-condition',
   '/privacy-policy',
-  '/refund-policy'
+  '/refund-policy',
+  '/users/login',
+  '/users/register'
+];
+
+const sitemapPaths = [
+  '/',
+  '/about',
+  '/wallet',
+  '/card',
+  '/users/login',
+  '/users/register',
+  '/privacy-policy'
 ];
 
 function escapeXml(value) {
@@ -294,6 +309,8 @@ router.get('/robots.txt', (req, res) => {
     'Disallow: /profile',
     'Disallow: /kyc',
     'Disallow: /upgrade-card',
+    'Allow: /users/login',
+    'Allow: /users/register',
     'Disallow: /users/',
     'Disallow: /checkout',
     'Disallow: /card-top-up',
@@ -315,7 +332,7 @@ router.get('/robots.txt', (req, res) => {
 
 router.get('/sitemap.xml', (req, res) => {
   const siteUrl = req.app.locals.siteUrl || `${req.protocol}://${req.get('host')}`;
-  const urls = publicPaths.map(route => (
+  const urls = sitemapPaths.map(route => (
     `  <url><loc>${escapeXml(`${siteUrl}${route}`)}</loc></url>`
   ));
   res
