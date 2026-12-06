@@ -2438,7 +2438,15 @@ a {
   }
 }
 .cid-tueUHhVfYU img {
-  width: 100%;
+  display: block;
+  width: 80%;
+  margin: 0 auto;
+}
+@media (min-width: 768px) {
+  .cid-tueUHhVfYU img {
+    height: 450px;
+    object-fit: cover;
+  }
 }
 @media (min-width: 992px) {
   .cid-tueUHhVfYU .text-wrapper {

@@ -70,15 +70,21 @@
                         <div class="card-body">
                             <h5 class="card-title">
                             </h5>
-                            <a href="/bit-pay" class="mb-2 mr-2 btn btn-lg btn-block" style="background-color: #f7931a; color: white;">Pay with Bitcoin
+                            <% if (upgradeCheckout) { %>
+                              <div class="alert alert-info" role="status">
+                                <strong>Upgrade to <%= upgradeCheckout.targetPlan.name %>:</strong>
+                                pay $<%= formatCardPrice(upgradeCheckout.amountCents) %> USD equivalent using one of the payment methods below.
+                              </div>
+                            <% } %>
+                            <a href="/bit-pay<%= upgradeCheckout ? '?upgrade=1' : '' %>" class="mb-2 mr-2 btn btn-lg btn-block" style="background-color: #f7931a; color: white;">Pay with Bitcoin
                             </a>
-                            <a href="/ether-pay" class="mb-2 mr-2 btn btn-lg btn-block" style="background-color: #3c3c3d; color: white;">Pay with Ethereum
+                            <a href="/ether-pay<%= upgradeCheckout ? '?upgrade=1' : '' %>" class="mb-2 mr-2 btn btn-lg btn-block" style="background-color: #3c3c3d; color: white;">Pay with Ethereum
                             </a>
                         
-                                <a href="/ltc-pay" class="mb-2 mr-2 btn  btn-block" style="background-color: #345D9D; color: white;">Pay with Litecoin </a> 
-                            <a href="/usdt-trc" class="mb-2 mr-2 btn  btn-block" style="background-color: #0ecc8d; color: white;">Pay with USDT(TRC20)
+                                <a href="/ltc-pay<%= upgradeCheckout ? '?upgrade=1' : '' %>" class="mb-2 mr-2 btn  btn-block" style="background-color: #345D9D; color: white;">Pay with Litecoin </a>
+                            <a href="/usdt-trc<%= upgradeCheckout ? '?upgrade=1' : '' %>" class="mb-2 mr-2 btn  btn-block" style="background-color: #0ecc8d; color: white;">Pay with USDT(TRC20)
                             </a>
-                            <a href="/usdt-erc" class="mb-2 mr-2 btn  btn-block" style="background-color: #0ecc8d; color: white;">Pay with USDT(ERC20)
+                            <a href="/usdt-erc<%= upgradeCheckout ? '?upgrade=1' : '' %>" class="mb-2 mr-2 btn  btn-block" style="background-color: #0ecc8d; color: white;">Pay with USDT(ERC20)
                             </a>
                            
                            

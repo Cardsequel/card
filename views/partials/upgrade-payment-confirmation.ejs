@@ -1,0 +1,14 @@
+<div class="alert alert-info" role="status">
+  <strong>Upgrade to <%= upgradeCheckout.targetPlan.name %>:</strong>
+  send the equivalent of $<%= formatCardPrice(upgradeCheckout.amountCents) %> USD using <%= paymentWalletLabel %>.
+  Your card will remain unchanged until an administrator verifies the payment.
+</div>
+<form method="post" action="/upgrade-card/payment/<%= paymentWalletKey %>">
+  <input type="hidden" name="_csrf" value="<%= upgradeCsrfToken %>">
+  <div class="form-group">
+    <label for="paymentReference">Transaction reference</label>
+    <input class="form-control" id="paymentReference" name="paymentReference" type="text" maxlength="120" autocomplete="off" required>
+  </div>
+  <button type="submit" class="col-7 btn btn-primary text-center text-uppercase font-weight-bold text-light py-2 mx-auto mb-4">I've paid - submit for review</button>
+  <a href="/select-coin-19843667164?upgrade=1" class="btn btn-light mb-4">Change payment method</a>
+</form>

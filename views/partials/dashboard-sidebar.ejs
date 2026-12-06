@@ -1,3 +1,4 @@
+<% const userHasIssuedCard = typeof user !== 'undefined' && user && String(user.cardnumber || '').replace(/\D/g, '').length >= 12; %>
 <nav class="sidebar sidebar-offcanvas" id="sidebar">
   <ul class="nav">
     <% if (sidebarRole === 'admin') { %>
@@ -19,6 +20,12 @@
           <span class="menu-title">KYC reviews</span>
         </a>
       </li>
+      <li class="nav-item <%= activePage === '/admin/card-upgrades' ? 'active' : '' %>">
+        <a class="nav-link" href="/admin/card-upgrades" <%- activePage === '/admin/card-upgrades' ? 'aria-current="page"' : '' %>>
+          <i class="ti-credit-card menu-icon"></i>
+          <span class="menu-title">Card upgrades</span>
+        </a>
+      </li>
       <li class="nav-item <%= activePage === '/admin/top-ups' ? 'active' : '' %>">
         <a class="nav-link" href="/admin/top-ups" <%- activePage === '/admin/top-ups' ? 'aria-current="page"' : '' %>>
           <i class="ti-wallet menu-icon"></i>
@@ -37,12 +44,6 @@
           <span class="menu-title">Payment wallets</span>
         </a>
       </li>
-      <li class="nav-item <%= activePage === '/profile' ? 'active' : '' %>">
-        <a class="nav-link" href="/profile" <%- activePage === '/profile' ? 'aria-current="page"' : '' %>>
-          <i class="ti-user menu-icon"></i>
-          <span class="menu-title">Profile</span>
-        </a>
-      </li>
     <% } else { %>
       <li class="nav-item <%= activePage === '/dashboard' ? 'active' : '' %>">
         <a class="nav-link" href="/dashboard" <%- activePage === '/dashboard' ? 'aria-current="page"' : '' %>>
@@ -50,12 +51,21 @@
           <span class="menu-title">Dashboard</span>
         </a>
       </li>
-      <li class="nav-item <%= activePage === '/carding' ? 'active' : '' %>">
-        <a class="nav-link" href="/carding" <%- activePage === '/carding' ? 'aria-current="page"' : '' %>>
-          <i class="ti-credit-card menu-icon"></i>
-          <span class="menu-title">Get a card</span>
-        </a>
-      </li>
+      <% if (userHasIssuedCard) { %>
+        <li class="nav-item <%= activePage === '/upgrade-card' ? 'active' : '' %>">
+          <a class="nav-link" href="/upgrade-card" <%- activePage === '/upgrade-card' ? 'aria-current="page"' : '' %>>
+            <i class="ti-arrow-up menu-icon"></i>
+            <span class="menu-title">Upgrade card</span>
+          </a>
+        </li>
+      <% } else { %>
+        <li class="nav-item <%= activePage === '/carding' ? 'active' : '' %>">
+          <a class="nav-link" href="/carding" <%- activePage === '/carding' ? 'aria-current="page"' : '' %>>
+            <i class="ti-credit-card menu-icon"></i>
+            <span class="menu-title">Get a card</span>
+          </a>
+        </li>
+      <% } %>
       <li class="nav-item <%= activePage === '/card-top-up' ? 'active' : '' %>">
         <a class="nav-link" href="/card-top-up" <%- activePage === '/card-top-up' ? 'aria-current="page"' : '' %>>
           <i class="ti-wallet menu-icon"></i>

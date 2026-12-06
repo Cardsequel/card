@@ -155,18 +155,22 @@
                       <% if (isV2) { %>
                         <div class="col-md-6 form-group">
                           <label for="plan_tpye">Card type</label>
-                          <input class="form-control" id="plan_tpye" name="plan_tpye" type="text" maxlength="80" value="<%= account.plan_tpye || '' %>" placeholder="For example, RTP1 Cash Card">
+                          <select class="form-control" id="plan_tpye" name="plan_tpye">
+                            <option value="" <%= !account.plan_tpye ? 'selected' : '' %>>Not assigned</option>
+                            <% if (account.plan_tpye && !selectedCardPlan) { %>
+                              <option value="<%= account.plan_tpye %>" selected>Other (current): <%= account.plan_tpye %></option>
+                            <% } %>
+                            <% cardPlans.forEach(plan => { %>
+                              <option value="<%= plan.name %>" <%= selectedCardPlan && selectedCardPlan.id === plan.id ? 'selected' : '' %>><%= plan.name %></option>
+                            <% }); %>
+                          </select>
                         </div>
                       <% } %>
                       <div class="col-md-6 form-group">
                         <label for="cardnumber">Card number</label>
                         <input class="form-control" id="cardnumber" name="cardnumber" type="text" maxlength="64" value="<%= account.cardnumber || '' %>">
                       </div>
-                      <div class="col-md-2 form-group">
-                        <label for="CVV">CVV</label>
-                        <input class="form-control" id="CVV" name="CVV" type="text" maxlength="4" value="<%= account.CVV || '' %>">
-                      </div>
-                      <div class="col-md-4 form-group">
+                      <div class="col-md-6 form-group">
                         <label for="expirydate">Expiry date</label>
                         <input class="form-control" id="expirydate" name="expirydate" type="text" maxlength="10" value="<%= account.expirydate || '' %>">
                       </div>
@@ -190,8 +194,8 @@
 
                   <hr class="my-4">
                   <h4 class="card-title text-danger">Delete account</h4>
-                  <p>This permanently deletes this account and its top-up and crypto-withdrawal records. This action cannot be undone.</p>
-                  <form method="post" action="/admin/users/<%= encodeURIComponent(account._id) %>/delete" onsubmit="return confirm('Permanently delete this account and its top-up and crypto-withdrawal records? This cannot be undone.');">
+                  <p>This permanently deletes this account and its top-up, card-upgrade, and crypto-withdrawal records. This action cannot be undone.</p>
+                  <form method="post" action="/admin/users/<%= encodeURIComponent(account._id) %>/delete" onsubmit="return confirm('Permanently delete this account and its top-up, card-upgrade, and crypto-withdrawal records? This cannot be undone.');">
                     <input type="hidden" name="_csrf" value="<%= csrfToken %>">
                     <input type="hidden" name="search" value="<%= searchQuery %>">
                     <button class="btn btn-danger" type="submit">Delete user</button>
@@ -285,7 +289,6 @@
       });
     }());
   </script>
-  <%- include('./partials/chat') %>
 </body>
 
 </html>

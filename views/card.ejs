@@ -126,9 +126,9 @@
                 <div class="plan">
                     <div class="plan-header">
                         <h6 class="plan-title mbr-fonts-style mb-3 display-5">
-                            <strong>RTP1 Cash Card</strong></h6>
+                            <strong><%= cardPlans[0].name %></strong></h6>
                         <div class="plan-price">
-                            <p class="price mbr-fonts-style m-0 display-1"><strong>$799.99</strong></p>
+                            <p class="price mbr-fonts-style m-0 display-1"><strong>$<%= (cardPlans[0].priceCents / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) %></strong></p>
                           
                         </div>
                     </div>
@@ -148,9 +148,9 @@
                 <div class="plan">
                     <div class="plan-header">
                         <h6 class="plan-title mbr-fonts-style mb-3 display-5">
-                            <strong>RTP17 Cash Card</strong></h6>
+                            <strong><%= cardPlans[1].name %></strong></h6>
                         <div class="plan-price">
-                            <p class="price mbr-fonts-style m-0 display-1"><strong>$1,119.99</strong></p>
+                            <p class="price mbr-fonts-style m-0 display-1"><strong>$<%= (cardPlans[1].priceCents / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) %></strong></p>
                            
                         </div>
                     </div>
@@ -167,9 +167,9 @@
             <div class="col-12 col-md-6 align-center col-lg-4">
                 <div class="plan">
                     <div class="plan-header">
-                        <h6 class="plan-title mbr-fonts-style mb-3 display-5"><strong>RTP21 Cash Card</strong></h6>
+                        <h6 class="plan-title mbr-fonts-style mb-3 display-5"><strong><%= cardPlans[2].name %></strong></h6>
                         <div class="plan-price">
-                            <p class="price mbr-fonts-style m-0 display-1"><strong>$1,599.99</strong></p>
+                            <p class="price mbr-fonts-style m-0 display-1"><strong>$<%= (cardPlans[2].priceCents / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) %></strong></p>
                             <p class="price-term mbr-fonts-style mb-3 display-7"><strong>Mastercard</strong>
                             </p>
                         </div>
@@ -186,7 +186,10 @@
                     </div>
                 </div>
             </div>
-            
+            <div class="col-12 text-center mt-4">
+                <p class="mbr-text mbr-fonts-style display-7">Already have a Cardsequel card?</p>
+                <a href="/upgrade-card" class="btn btn-secondary display-4">Upgrade your card</a>
+            </div>
         </div>
     </div>
 </section>
@@ -208,7 +211,7 @@
                     <div class="text-wrapper">
                         <h6 class="card-title mbr-fonts-style display-5"><strong>Perfect Daily withdrawal limit</strong></h6>
                         <p class="mbr-text mbr-fonts-style mb-4 display-4">
-                            We offer the highest withdrawal limit from you online wallets and crypto wallet through a Prepaid debit card.</p>
+                            We offer the highest withdrawal limit from your online wallets and crypto wallet through a Prepaid debit card.with the RTP21 Cash Card giving you a daily withdrawal limit of up to $250,000.</p>
                         <div class="mbr-section-btn mt-3"><a class="btn btn-white display-4" href="/users/register">
                                 Learn more
                             </a></div>

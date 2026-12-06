@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Upgrade your card | Cardsequel</title>
+  <link rel="stylesheet" href="/vendors/feather/feather.css">
+  <link rel="stylesheet" href="/vendors/ti-icons/css/themify-icons.css">
+  <link rel="stylesheet" href="/vendors/css/vendor.bundle.base.css">
+  <link rel="stylesheet" href="/css/vertical-layout-light/style.css">
+  <link rel="shortcut icon" href="/images/favicon.png">
+  <style>
+    .upgrade-current-card {
+      display: grid;
+      width: min(100%, 460px);
+      gap: 1rem;
+    }
+    .upgrade-current-card__side {
+      aspect-ratio: 1.75;
+      overflow: hidden;
+      border-radius: 14px;
+      background: #fff;
+      box-shadow: 0 12px 30px rgba(32, 40, 51, .16);
+      color: #111;
+    }
+    .upgrade-current-card__face {
+      position: relative;
+      height: 77%;
+      background: #6eeb9d;
+    }
+    .upgrade-current-card__chip {
+      position: absolute;
+      top: 50%;
+      right: 10%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      width: 48px;
+      height: 36px;
+      transform: translateY(-50%);
+      overflow: hidden;
+      border: 1px solid #9aa19c;
+      border-radius: 7px;
+      background:
+        linear-gradient(90deg, transparent 49%, #a7ada8 49%, #a7ada8 51%, transparent 51%),
+        linear-gradient(transparent 49%, #a7ada8 49%, #a7ada8 51%, transparent 51%),
+        #e8e9e5;
+    }
+    .upgrade-current-card__details {
+      position: absolute;
+      right: 24px;
+      bottom: 16px;
+      left: 24px;
+    }
+    .upgrade-current-card__number {
+      display: block;
+      margin-bottom: 8px;
+      font-size: clamp(12px, 2vw, 16px);
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      white-space: nowrap;
+    }
+    .upgrade-current-card__label {
+      display: block;
+      margin-bottom: 2px;
+      font-size: 8px;
+      letter-spacing: .6px;
+      text-transform: uppercase;
+    }
+    .upgrade-current-card__holder {
+      display: block;
+      overflow: hidden;
+      font-size: 11px;
+      font-weight: 500;
+      text-overflow: ellipsis;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .upgrade-current-card__base {
+      display: flex;
+      height: 23%;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 24px;
+    }
+    .upgrade-current-card__expiry {
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .upgrade-current-card__brand {
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: .6px;
+    }
+    .upgrade-current-card__back {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 14px 0 12px;
+      background: #6eeb9d;
+    }
+    .upgrade-current-card__magnetic-strip {
+      width: 100%;
+      height: 22%;
+      background: #252a2e;
+    }
+    .upgrade-current-card__signature-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 9%;
+    }
+    .upgrade-current-card__signature {
+      display: flex;
+      height: 30px;
+      flex: 1;
+      align-items: center;
+      padding: 0 10px;
+      background: repeating-linear-gradient(transparent 0 7px, #d8d8d8 7px 8px), #fff;
+      color: #555;
+      font-family: cursive;
+      font-size: 10px;
+      font-style: italic;
+    }
+    .upgrade-current-card__back-footer {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 9%;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: .7px;
+    }
+    .upgrade-current-card__back-logo {
+      width: 22px;
+      height: 22px;
+      filter: brightness(0) invert(1);
+      object-fit: contain;
+    }
+    @media (max-width: 575px) {
+      .upgrade-current-card__details { right: 16px; bottom: 11px; left: 16px; }
+      .upgrade-current-card__base { padding-right: 16px; padding-left: 16px; }
+      .upgrade-current-card__number { margin-bottom: 5px; letter-spacing: 1px; }
+      .upgrade-current-card__back { padding-top: 11px; padding-bottom: 10px; }
+      .upgrade-current-card__signature { height: 25px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container-scroller">
+    <nav class="navbar col-lg-12 col-12 p-0 fixed-top d-flex flex-row">
+      <div class="text-center navbar-brand-wrapper d-flex align-items-center justify-content-center">
+        <a class="navbar-brand brand-logo mr-5" href="/"><img src="/images/logofull.png" class="mr-2" alt="Cardsequel"></a>
+        <a class="navbar-brand brand-logo-mini" href="/"><img src="/images/logo-mini.png" alt="Cardsequel"></a>
+      </div>
+      <div class="navbar-menu-wrapper d-flex align-items-center justify-content-end">
+        <ul class="navbar-nav navbar-nav-right">
+          <li class="nav-item nav-profile dropdown">
+            <a class="nav-link dropdown-toggle" data-toggle="dropdown" id="profileDropdown" aria-label="Account menu">
+              <img src="/images/faces/user.png" alt="profile">
+            </a>
+            <div class="dropdown-menu dropdown-menu-right navbar-dropdown" aria-labelledby="profileDropdown">
+              <a class="dropdown-item" href="/profile"><i class="ti-user text-primary"></i>Profile</a>
+              <a class="dropdown-item" href="/users/logout"><i class="ti-power-off text-primary"></i>Logout</a>
+            </div>
+          </li>
+        </ul>
+        <button class="navbar-toggler navbar-toggler-right d-lg-none align-self-center" type="button" data-toggle="offcanvas" aria-label="Open navigation">
+          <span class="icon-menu"></span>
+        </button>
+      </div>
+    </nav>
+
+    <div class="container-fluid page-body-wrapper">
+      <%- include('./partials/dashboard-sidebar', { sidebarRole: 'user', activePage: '/upgrade-card' }) %>
+      <div class="main-panel">
+        <div class="content-wrapper">
+          <div class="row">
+            <div class="col-md-12 grid-margin">
+              <h3 class="font-weight-bold">Upgrade your card</h3>
+              <h6 class="font-weight-normal mb-0">Move to a higher card tier. Pay only the price difference; upgrades take effect after payment review.</h6>
+            </div>
+          </div>
+
+          <% if (success_msg && success_msg.length) { %>
+            <div class="alert alert-success" role="status"><%= success_msg[0] %></div>
+          <% } %>
+          <% if (error_msg && error_msg.length) { %>
+            <div class="alert alert-danger" role="alert"><%= error_msg[0] %></div>
+          <% } %>
+
+          <% if (!hasCard) { %>
+            <div class="row">
+              <div class="col-12 grid-margin stretch-card">
+                <div class="card">
+                  <div class="card-body">
+                    <h4 class="card-title">Your card is not ready to upgrade</h4>
+                    <p class="card-description">You need an issued card before you can request an upgrade.</p>
+                    <a href="/carding" class="btn btn-primary">View your card</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          <% } else { %>
+            <div class="row">
+              <div class="col-lg-5 grid-margin stretch-card">
+                <div class="card">
+                  <div class="card-body">
+                    <h4 class="card-title">Your current card</h4>
+                    <p class="card-description">Current tier</p>
+                    <% if (currentPlan) { %>
+                      <h3 class="font-weight-bold"><%= currentPlan.name %></h3>
+                    <% } else { %>
+                      <p class="text-warning mb-0">Card tier not recognized. Contact support for upgrade help.</p>
+                    <% } %>
+                    <div class="upgrade-current-card mt-3">
+                      <div class="upgrade-current-card__side" role="img" aria-label="Front of card ending in <%= card.number.slice(-4) %>, cardholder <%= card.holder %>">
+                        <div class="upgrade-current-card__face">
+                          <span class="upgrade-current-card__chip" aria-hidden="true"></span>
+                          <div class="upgrade-current-card__details">
+                            <span class="upgrade-current-card__number"><%= card.number %></span>
+                            <span class="upgrade-current-card__label">Cardholder</span>
+                            <span class="upgrade-current-card__holder"><%= card.holder %></span>
+                          </div>
+                        </div>
+                        <div class="upgrade-current-card__base">
+                          <span>
+                            <span class="upgrade-current-card__label">Expires</span>
+                            <span class="upgrade-current-card__expiry"><%= card.expiry %></span>
+                          </span>
+                          <span class="upgrade-current-card__brand">CARDSEQUEL</span>
+                        </div>
+                      </div>
+                      <div class="upgrade-current-card__side upgrade-current-card__back" role="img" aria-label="Back of card">
+                        <span class="upgrade-current-card__magnetic-strip" aria-hidden="true"></span>
+                        <span class="upgrade-current-card__signature-row">
+                          <span class="upgrade-current-card__signature">XXX</span>
+                        </span>
+                        <span class="upgrade-current-card__back-footer">
+                          <img class="upgrade-current-card__back-logo" src="/images/logo.png" alt="">
+                          <span>Cardsequel</span>
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-lg-7 grid-margin stretch-card">
+                <div class="card">
+                  <div class="card-body">
+                    <% if (!currentPlan) { %>
+                      <div class="alert alert-warning mb-0" role="alert">
+                        We could not match your current card to an upgrade tier. Please contact support for help.
+                      </div>
+                    <% } else if (requests.some(request => request.status === 'pending')) { %>
+                      <h4 class="card-title">Upgrade awaiting review</h4>
+                      <p class="card-description">We have received your upgrade request. An administrator will verify the transaction before changing your card tier.</p>
+                    <% } else if (!eligiblePlans.length) { %>
+                      <h4 class="card-title">You have our highest card tier</h4>
+                      <p class="card-description">There are no higher card tiers available to upgrade to right now.</p>
+                    <% } else { %>
+                      <h4 class="card-title">Choose your next tier</h4>
+                      <p class="card-description">Only tiers above your current card are available. The amount is calculated from our listed card prices.</p>
+
+                      <form method="post" action="/upgrade-card">
+                        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                        <div class="form-group">
+                          <label for="targetPlan">Upgrade to</label>
+                          <select class="form-control" id="targetPlan" name="targetPlan" required>
+                            <option value="">Select a higher tier</option>
+                            <% eligiblePlans.forEach(plan => { %>
+                              <option value="<%= plan.id %>" <%= selectedPlanId === plan.id ? 'selected' : '' %>>
+                                <%= plan.name %> — pay $<%= formatCardPrice(plan.priceCents - currentPlan.priceCents) %>
+                              </option>
+                            <% }); %>
+                          </select>
+                        </div>
+
+                        <div class="alert alert-light" role="note">
+                          <strong>Payment amount:</strong> the USD price difference shown above. Choose your payment method on the next screen. Your card will not change until an administrator verifies the payment.
+                        </div>
+
+                        <button type="submit" class="btn btn-primary mr-2">Continue to payment</button>
+                        <a href="/dashboard" class="btn btn-light">Cancel</a>
+                      </form>
+                    <% } %>
+                  </div>
+                </div>
+              </div>
+            </div>
+          <% } %>
+
+          <% if (requests.length) { %>
+            <div class="row">
+              <div class="col-12 grid-margin stretch-card">
+                <div class="card">
+                  <div class="card-body">
+                    <h4 class="card-title">Your upgrade requests</h4>
+                    <div class="table-responsive">
+                      <table class="table table-hover">
+                        <thead>
+                          <tr><th>Submitted</th><th>Upgrade</th><th>Amount</th><th>Network</th><th>Transaction reference</th><th>Status</th></tr>
+                        </thead>
+                        <tbody>
+                          <% requests.forEach(request => { %>
+                            <tr>
+                              <td><%= new Date(request.createdAt).toLocaleString() %></td>
+                              <td><%= request.targetCardType %></td>
+                              <td>$<%= Number(request.amount).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) %></td>
+                              <td><%= paymentWalletLabels[request.paymentWallet] || request.paymentWallet %></td>
+                              <td><%= request.paymentReference %></td>
+                              <td><label class="badge <%= request.status === 'approved' ? 'badge-success' : request.status === 'rejected' ? 'badge-danger' : 'badge-warning' %>"><%= request.status %></label></td>
+                            </tr>
+                          <% }); %>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          <% } %>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/vendors/js/vendor.bundle.base.js"></script>
+  <script src="/js/off-canvas.js"></script>
+  <script src="/js/hoverable-collapse.js"></script>
+  <script src="/js/template.js"></script>
+  <%- include('./partials/chat') %>
+</body>
+</html>

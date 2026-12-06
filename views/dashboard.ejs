@@ -428,6 +428,172 @@
                     </span>
                   </button>
                   <p class="card-description mt-3 mb-0" id="accountCardHint">Tap the card to see its back.</p>
+                  <% if (hasCard) { %>
+                    <button class="btn btn-outline-primary mt-3" type="button" data-toggle="modal" data-target="#cardDetailsModal">
+                      <%= hasCardDetailsPin ? 'View full card details' : 'Set PIN and view card details' %>
+                    </button>
+                    <div class="modal fade" id="cardDetailsModal" tabindex="-1" role="dialog" aria-labelledby="cardDetailsModalTitle" aria-hidden="true">
+                      <div class="modal-dialog modal-dialog-centered" role="document">
+                        <div class="modal-content">
+                          <div class="modal-header">
+                            <h5 class="modal-title" id="cardDetailsModalTitle"><%= hasCardDetailsPin ? 'View card details' : 'Set your card PIN' %></h5>
+                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                              <span aria-hidden="true">&times;</span>
+                            </button>
+                          </div>
+                          <div class="modal-body">
+                            <% if (hasCardDetailsPin) { %>
+                              <p>Enter your 4-digit PIN to view your card number and expiry date.</p>
+                              <form method="post" action="/card-details/reveal" id="cardDetailsForm">
+                                <input type="hidden" name="_csrf" value="<%= cardDetailsToken %>">
+                                <div class="form-group">
+                                  <label for="cardDetailsPin">Card PIN</label>
+                                  <input class="form-control" id="cardDetailsPin" name="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="one-time-code" required>
+                                </div>
+                                <button class="btn btn-primary" id="revealCardDetails" type="submit">Reveal details</button>
+                                <p class="mt-2 mb-0 text-danger" id="cardDetailsMessage" role="status" aria-live="polite"></p>
+                              </form>
+                            <% } else { %>
+                              <p>Confirm your account password and choose a 4-digit PIN. You’ll use this PIN to view your card details.</p>
+                              <form method="post" action="/card-details/pin" id="cardPinSetupForm">
+                                <input type="hidden" name="_csrf" value="<%= cardDetailsToken %>">
+                                <div class="form-group">
+                                  <label for="cardPinSetupPassword">Account password</label>
+                                  <input class="form-control" id="cardPinSetupPassword" name="password" type="password" autocomplete="current-password" required>
+                                </div>
+                                <div class="form-group">
+                                  <label for="cardPinSetupPin">Create a 4-digit PIN</label>
+                                  <input class="form-control" id="cardPinSetupPin" name="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="one-time-code" required>
+                                </div>
+                                <div class="form-group">
+                                  <label for="cardPinSetupConfirm">Confirm your PIN</label>
+                                  <input class="form-control" id="cardPinSetupConfirm" name="confirmPin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="one-time-code" required>
+                                </div>
+                                <button class="btn btn-primary" id="saveCardPin" type="submit">Set PIN</button>
+                                <p class="mt-2 mb-0 text-danger" id="cardPinSetupMessage" role="status" aria-live="polite"></p>
+                              </form>
+                            <% } %>
+                            <div class="mt-3" id="cardDetailsResult" hidden>
+                              <h5>Card details</h5>
+                              <div class="form-group">
+                                <label for="fullCardName">Full name</label>
+                                <div class="input-group">
+                                  <div class="form-control" id="fullCardName" aria-live="polite"></div>
+                                  <div class="input-group-append">
+                                    <button class="btn btn-outline-secondary" type="button" data-copy-card-detail="name" aria-label="Copy full name" title="Copy full name">
+                                      <i class="ti-files" aria-hidden="true"></i>
+                                    </button>
+                                  </div>
+                                </div>
+                                <small class="form-text" id="fullCardNameCopyFeedback" aria-live="polite"></small>
+                              </div>
+                              <div class="form-group">
+                                <label for="fullCardNumber">Card number</label>
+                                <div class="input-group">
+                                  <div class="form-control" id="fullCardNumber" aria-live="polite"></div>
+                                  <div class="input-group-append">
+                                    <button class="btn btn-outline-secondary" type="button" data-copy-card-detail="number" aria-label="Copy card number" title="Copy card number">
+                                      <i class="ti-files" aria-hidden="true"></i>
+                                    </button>
+                                  </div>
+                                </div>
+                                <small class="form-text" id="cardNumberCopyFeedback" aria-live="polite"></small>
+                              </div>
+                              <div class="form-group">
+                                <label for="fullCardExpiry">Expiry date</label>
+                                <div class="input-group">
+                                  <div class="form-control" id="fullCardExpiry" aria-live="polite"></div>
+                                  <div class="input-group-append">
+                                    <button class="btn btn-outline-secondary" type="button" data-copy-card-detail="expiry" aria-label="Copy expiry date" title="Copy expiry date">
+                                      <i class="ti-files" aria-hidden="true"></i>
+                                    </button>
+                                  </div>
+                                </div>
+                                <small class="form-text" id="cardExpiryCopyFeedback" aria-live="polite"></small>
+                              </div>
+                              <div class="form-group">
+                                <label for="kycAddressLine1">Address</label>
+                                <div class="input-group">
+                                  <div class="form-control" id="kycAddressLine1"></div>
+                                  <div class="input-group-append">
+                                    <button class="btn btn-outline-secondary" type="button" data-copy-card-detail="addressLine1" aria-label="Copy address" title="Copy address">
+                                      <i class="ti-files" aria-hidden="true"></i>
+                                    </button>
+                                  </div>
+                                </div>
+                                <small class="form-text" id="kycAddressLine1CopyFeedback" aria-live="polite"></small>
+                              </div>
+                              <div class="form-group">
+                                <label for="kycAddressCity">City / town</label>
+                                <div class="input-group">
+                                  <div class="form-control" id="kycAddressCity"></div>
+                                  <div class="input-group-append">
+                                    <button class="btn btn-outline-secondary" type="button" data-copy-card-detail="addressCity" aria-label="Copy city or town" title="Copy city or town">
+                                      <i class="ti-files" aria-hidden="true"></i>
+                                    </button>
+                                  </div>
+                                </div>
+                                <small class="form-text" id="kycAddressCityCopyFeedback" aria-live="polite"></small>
+                              </div>
+                              <div class="form-group">
+                                <label for="kycAddressRegion">State / province / region</label>
+                                <div class="input-group">
+                                  <div class="form-control" id="kycAddressRegion"></div>
+                                  <div class="input-group-append">
+                                    <button class="btn btn-outline-secondary" type="button" data-copy-card-detail="addressRegion" aria-label="Copy state, province, or region" title="Copy state, province, or region">
+                                      <i class="ti-files" aria-hidden="true"></i>
+                                    </button>
+                                  </div>
+                                </div>
+                                <small class="form-text" id="kycAddressRegionCopyFeedback" aria-live="polite"></small>
+                              </div>
+                              <div class="form-group">
+                                <label for="kycAddressPostalCode">Postal / ZIP code</label>
+                                <div class="input-group">
+                                  <div class="form-control" id="kycAddressPostalCode"></div>
+                                  <div class="input-group-append">
+                                    <button class="btn btn-outline-secondary" type="button" data-copy-card-detail="addressPostalCode" aria-label="Copy postal or ZIP code" title="Copy postal or ZIP code">
+                                      <i class="ti-files" aria-hidden="true"></i>
+                                    </button>
+                                  </div>
+                                </div>
+                                <small class="form-text" id="kycAddressPostalCodeCopyFeedback" aria-live="polite"></small>
+                              </div>
+                              <div class="form-group">
+                                <label for="kycAddressCountry">Country</label>
+                                <div class="input-group">
+                                  <div class="form-control" id="kycAddressCountry"></div>
+                                  <div class="input-group-append">
+                                    <button class="btn btn-outline-secondary" type="button" data-copy-card-detail="addressCountry" aria-label="Copy country" title="Copy country">
+                                      <i class="ti-files" aria-hidden="true"></i>
+                                    </button>
+                                  </div>
+                                </div>
+                                <small class="form-text" id="kycAddressCountryCopyFeedback" aria-live="polite"></small>
+                              </div>
+                              <div class="form-group">
+                                <label for="fullCardCvv">CVV</label>
+                                <div class="input-group">
+                                  <div class="form-control" id="fullCardCvv" aria-live="polite"></div>
+                                  <div class="input-group-append">
+                                    <button class="btn btn-outline-secondary" type="button" data-copy-card-detail="cvv" aria-label="Copy CVV" title="Copy CVV">
+                                      <i class="ti-files" aria-hidden="true"></i>
+                                    </button>
+                                  </div>
+                                </div>
+                                <small class="form-text" id="cardCvvCopyFeedback" aria-live="polite"></small>
+                              </div>
+                              <p class="small mb-2">These details are hidden automatically after 3 minutes.</p>
+                              <button class="btn btn-sm btn-outline-primary" id="hideCardDetails" type="button">Hide details</button>
+                            </div>
+                          </div>
+                          <div class="modal-footer">
+                            <button class="btn btn-light" type="button" data-dismiss="modal">Close</button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  <% } %>
                 </div>
               </div>
             </div>
@@ -504,6 +670,240 @@
       accountCard.addEventListener('click', handleCardFlip);
       window.addEventListener('resize', updateCardState);
       updateCardState();
+    })();
+  </script>
+  <script>
+    (function () {
+      var modal = $('#cardDetailsModal');
+      var form = document.getElementById('cardDetailsForm');
+      var pinInput = document.getElementById('cardDetailsPin');
+      var submitButton = document.getElementById('revealCardDetails');
+      var message = document.getElementById('cardDetailsMessage');
+      var result = document.getElementById('cardDetailsResult');
+      var cardName = document.getElementById('fullCardName');
+      var cardNumber = document.getElementById('fullCardNumber');
+      var cardExpiry = document.getElementById('fullCardExpiry');
+      var cardCvv = document.getElementById('fullCardCvv');
+      var kycAddressLine1 = document.getElementById('kycAddressLine1');
+      var kycAddressCity = document.getElementById('kycAddressCity');
+      var kycAddressRegion = document.getElementById('kycAddressRegion');
+      var kycAddressPostalCode = document.getElementById('kycAddressPostalCode');
+      var kycAddressCountry = document.getElementById('kycAddressCountry');
+      var hideButton = document.getElementById('hideCardDetails');
+      if (!modal.length || !form || !pinInput || !result) return;
+
+      var detailFields = {
+        name: {
+          value: cardName,
+          feedback: document.getElementById('fullCardNameCopyFeedback')
+        },
+        number: {
+          value: cardNumber,
+          feedback: document.getElementById('cardNumberCopyFeedback')
+        },
+        expiry: {
+          value: cardExpiry,
+          feedback: document.getElementById('cardExpiryCopyFeedback')
+        },
+        cvv: {
+          value: cardCvv,
+          feedback: document.getElementById('cardCvvCopyFeedback')
+        },
+        addressLine1: {
+          value: kycAddressLine1,
+          feedback: document.getElementById('kycAddressLine1CopyFeedback')
+        },
+        addressCity: {
+          value: kycAddressCity,
+          feedback: document.getElementById('kycAddressCityCopyFeedback')
+        },
+        addressRegion: {
+          value: kycAddressRegion,
+          feedback: document.getElementById('kycAddressRegionCopyFeedback')
+        },
+        addressPostalCode: {
+          value: kycAddressPostalCode,
+          feedback: document.getElementById('kycAddressPostalCodeCopyFeedback')
+        },
+        addressCountry: {
+          value: kycAddressCountry,
+          feedback: document.getElementById('kycAddressCountryCopyFeedback')
+        }
+      };
+
+      function setFeedback(field, text, className) {
+        if (!field || !field.feedback) return;
+        field.feedback.textContent = text;
+        field.feedback.className = 'form-text' + (className ? ' ' + className : '');
+      }
+
+      function clearAllFeedback() {
+        Object.keys(detailFields).forEach(function (key) {
+          setFeedback(detailFields[key], '', '');
+        });
+      }
+
+      function clearAllValues() {
+        Object.keys(detailFields).forEach(function (key) {
+          var el = detailFields[key].value;
+          if (el) el.textContent = '';
+        });
+      }
+
+      var hideTimer;
+      function hideDetails() {
+        window.clearTimeout(hideTimer);
+        hideTimer = null;
+        result.hidden = true;
+        clearAllValues();
+        clearAllFeedback();
+        form.reset();
+        form.hidden = false;
+        pinInput.value = '';
+        message.textContent = '';
+      }
+
+      modal.on('shown.bs.modal', function () {
+        pinInput.focus();
+      });
+      modal.on('hide.bs.modal', hideDetails);
+
+      hideButton.addEventListener('click', function () {
+        modal.modal('hide');
+      });
+
+      form.addEventListener('submit', async function (event) {
+        event.preventDefault();
+        message.textContent = '';
+        submitButton.disabled = true;
+        try {
+          var response = await fetch('/card-details/reveal', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
+            body: new URLSearchParams(new FormData(form)),
+            credentials: 'same-origin',
+            cache: 'no-store'
+          });
+          var data = await response.json();
+          if (!response.ok) {
+            throw new Error(data.error || 'Unable to verify your PIN.');
+          }
+
+          cardNumber.textContent = data.number || '';
+          cardExpiry.textContent = data.expiry || '';
+          cardName.textContent = data.name || 'Not provided';
+          var address = data.kycAddress || {};
+          kycAddressLine1.textContent = address.line1 || 'Not provided';
+          kycAddressCity.textContent = address.city || 'Not provided';
+          kycAddressRegion.textContent = address.region || 'Not provided';
+          kycAddressPostalCode.textContent = address.postalCode || 'Not provided';
+          kycAddressCountry.textContent = address.country || 'Not provided';
+          cardCvv.textContent = '749';
+          form.hidden = true;
+          result.hidden = false;
+          clearAllFeedback();
+          hideTimer = window.setTimeout(function () {
+            modal.modal('hide');
+          }, 180000);
+        } catch (error) {
+          message.textContent = error.message || 'Unable to verify your PIN. Please try again.';
+        } finally {
+          pinInput.value = '';
+          submitButton.disabled = false;
+        }
+      });
+
+      document.addEventListener('visibilitychange', function () {
+        if (document.visibilityState === 'hidden' && modal.hasClass('show')) {
+          modal.modal('hide');
+        }
+      });
+
+      document.querySelectorAll('[data-copy-card-detail]').forEach(function (button) {
+        button.addEventListener('click', async function () {
+          var key = button.dataset.copyCardDetail;
+          var field = detailFields[key];
+          if (!field || !field.value) return;
+
+          var value = field.value.textContent.trim();
+          if (!value) {
+            setFeedback(field, 'Nothing to copy yet. Reveal your card details first.', 'text-warning');
+            return;
+          }
+
+          if (!navigator.clipboard || typeof navigator.clipboard.writeText !== 'function') {
+            setFeedback(field, 'Copy is unavailable. Select the detail and copy it manually.', 'text-warning');
+            return;
+          }
+
+          button.disabled = true;
+          try {
+            await navigator.clipboard.writeText(value);
+            setFeedback(field, 'Copied.', 'text-success');
+            window.setTimeout(function () {
+              setFeedback(field, '', '');
+            }, 2000);
+          } catch (error) {
+            setFeedback(field, 'Could not copy. Select the detail and copy it manually.', 'text-danger');
+          } finally {
+            button.disabled = false;
+          }
+        });
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var modal = $('#cardDetailsModal');
+      var form = document.getElementById('cardPinSetupForm');
+      var passwordInput = document.getElementById('cardPinSetupPassword');
+      var pinInput = document.getElementById('cardPinSetupPin');
+      var confirmInput = document.getElementById('cardPinSetupConfirm');
+      var submitButton = document.getElementById('saveCardPin');
+      var message = document.getElementById('cardPinSetupMessage');
+      if (!modal.length || !form || !passwordInput || !pinInput || !confirmInput) return;
+
+      modal.on('shown.bs.modal', function () {
+        passwordInput.focus();
+      });
+      modal.on('hide.bs.modal', function () {
+        form.reset();
+        passwordInput.value = '';
+        pinInput.value = '';
+        confirmInput.value = '';
+        message.textContent = '';
+      });
+      document.addEventListener('visibilitychange', function () {
+        if (document.visibilityState === 'hidden' && modal.hasClass('show')) {
+          modal.modal('hide');
+        }
+      });
+      form.addEventListener('submit', async function (event) {
+        event.preventDefault();
+        message.textContent = '';
+        submitButton.disabled = true;
+        try {
+          var response = await fetch('/card-details/pin', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
+            body: new URLSearchParams(new FormData(form)),
+            credentials: 'same-origin',
+            cache: 'no-store'
+          });
+          var data = await response.json();
+          if (!response.ok) {
+            throw new Error(data.error || 'Unable to set your PIN.');
+          }
+          window.location.reload();
+        } catch (error) {
+          message.textContent = error.message || 'Unable to set your PIN. Please try again.';
+        } finally {
+          passwordInput.value = '';
+          pinInput.value = '';
+          confirmInput.value = '';
+          submitButton.disabled = false;
+        }
+      });
     })();
   </script>
   <%- include('./partials/chat') %>

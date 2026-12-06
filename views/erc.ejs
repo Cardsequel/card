@@ -115,7 +115,11 @@
                             </div>
                           </div>
                         </div>
-                        <a href="/deposit-success" class="col-7 btn btn-primary text-center text-uppercase font-weight-bold text-light py-2 mx-auto mb-4">Confirm payment</a>
+                        <% if (upgradeCheckout) { %>
+                          <%- include('./partials/upgrade-payment-confirmation', { upgradeCheckout, formatCardPrice, paymentWalletKey, paymentWalletLabel, upgradeCsrfToken }) %>
+                        <% } else { %>
+                          <a href="/deposit-success" class="col-7 btn btn-primary text-center text-uppercase font-weight-bold text-light py-2 mx-auto mb-4">Confirm payment</a>
+                        <% } %>
                       </div>
                     </div>
                   </div>

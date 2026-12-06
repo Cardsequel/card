@@ -81,9 +81,18 @@ first_name: {
     type: String,
     trim: true
   },
-  CVV :{
+  cardDetailsPinHash: {
     type: String,
-    default: 'XXX'
+    select: false
+  },
+  cardDetailsPinFailedAttempts: {
+    type: Number,
+    default: 0,
+    select: false
+  },
+  cardDetailsPinLockedUntil: {
+    type: Date,
+    select: false
   },
   expirydate :{
     type: String,

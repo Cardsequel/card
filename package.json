@@ -6,7 +6,8 @@
   "scripts": {
     "start": "node app.js",
     "dev": "nodemon app.js",
-    "migrate:user-balances": "node scripts/migrate-user-balances.js"
+    "migrate:user-balances": "node scripts/migrate-user-balances.js",
+    "migrate:remove-stored-cvv": "node scripts/remove-stored-cvv.js"
   },
   "keywords": [],
   "author": "",
