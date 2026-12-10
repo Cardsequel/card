@@ -15,6 +15,8 @@ const CryptoWithdrawalRequest = require('../models/CryptoWithdrawalRequest');
 const PaymentWalletSettings = require('../models/PaymentWalletSettings');
 const cryptoAssets = require('../utils/crypto-assets');
 const { paymentWallets, defaultPaymentWalletAddresses } = require('../utils/payment-wallets');
+const supportedWallets = require('../utils/supported-wallets');
+const { getProviderDirectory } = require('../utils/provider-directory');
 const {
   cardPlans,
   getCardPlanById,
@@ -380,7 +382,7 @@ router.get('/about', forwardAuthenticated, (req, res) => res.render('about'));
 
 
 // Wallet 
-router.get('/wallet', forwardAuthenticated, (req, res) => res.render('wallet'));
+router.get('/wallet', forwardAuthenticated, (req, res) => res.render('wallet', { supportedWallets }));
 
 
 
@@ -2174,6 +2176,48 @@ router.get('/profile', ensureAuthenticated, (req, res) => {
     activePage: '/profile',
     csrfToken: req.session.profileToken
   });
+});
+
+router.get('/wallet/connect', ensureAuthenticated, (req, res) => {
+  res.set('Cache-Control', 'no-store');
+  const configuredLogoDevKey = process.env.LOGO_DEV_PUBLISHABLE_KEY || '';
+  const logoDevPublishableKey = /^pk_[A-Za-z0-9._-]+$/.test(configuredLogoDevKey)
+    ? configuredLogoDevKey
+    : '';
+  return res.render('connect-wallet', {
+    user: req.user,
+    sidebarRole: req.user.category === 'admin' ? 'admin' : 'user',
+    activePage: '/wallet/connect',
+    logoDevPublishableKey,
+    logoDevConfigError: configuredLogoDevKey && !logoDevPublishableKey
+      ? 'Logo.dev requires a publishable key beginning with pk_.'
+      : ''
+  });
+});
+
+router.get('/api/wallet-providers', ensureAuthenticated, async (req, res, next) => {
+  res.set('Cache-Control', 'no-store');
+  try {
+    const providers = await getProviderDirectory();
+    return res.json({
+      providers,
+      total: providers.length,
+      minimumCount: 500,
+      complete: true
+    });
+  } catch (error) {
+    if (error.status === 502 || error.status === 503) {
+      const providers = Array.isArray(error.providers) ? error.providers : [];
+      return res.status(error.status).json({
+        error: error.message,
+        providers,
+        total: providers.length,
+        minimumCount: 500,
+        complete: false
+      });
+    }
+    return next(error);
+  }
 });
 
 router.post('/profile', ensureAuthenticated, async (req, res, next) => {

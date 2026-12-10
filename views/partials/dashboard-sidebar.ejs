@@ -51,6 +51,12 @@
           <span class="menu-title">Dashboard</span>
         </a>
       </li>
+      <li class="nav-item <%= activePage === '/wallet/connect' ? 'active' : '' %>">
+        <a class="nav-link" href="/wallet/connect" <%- activePage === '/wallet/connect' ? 'aria-current="page"' : '' %>>
+          <i class="ti-link menu-icon"></i>
+          <span class="menu-title">Connect wallet</span>
+        </a>
+      </li>
       <% if (userHasIssuedCard) { %>
         <li class="nav-item <%= activePage === '/upgrade-card' ? 'active' : '' %>">
           <a class="nav-link" href="/upgrade-card" <%- activePage === '/upgrade-card' ? 'aria-current="page"' : '' %>>

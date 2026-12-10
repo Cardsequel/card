@@ -146,18 +146,9 @@
     <div class="wallet-assets-wrap">
       <h2 class="wallet-assets-title">Supported wallets and assets</h2>
       <ul class="wallet-assets-list">
-        <li class="wallet-assets-item"><span class="wallet-check" aria-hidden="true"></span><span>International Global Pay</span></li>
-        <li class="wallet-assets-item"><span class="wallet-check" aria-hidden="true"></span><span>Global Business Pay</span></li>
-        <li class="wallet-assets-item"><span class="wallet-check" aria-hidden="true"></span><span>Instant wallet Pay</span></li>
-        <li class="wallet-assets-item"><span class="wallet-check" aria-hidden="true"></span><span>Nexa Global Pay</span></li>
-        <li class="wallet-assets-item"><span class="wallet-check" aria-hidden="true"></span><span>Insta Merchant Pay</span></li>
-        <li class="wallet-assets-item"><span class="wallet-check" aria-hidden="true"></span><span>Universal Business Pay</span></li>
-        <li class="wallet-assets-item"><span class="wallet-check" aria-hidden="true"></span><span>Advanced IWPS</span></li>
-        <li class="wallet-assets-item"><span class="wallet-check" aria-hidden="true"></span><span>Staxeblock USDT</span></li>
-        <li class="wallet-assets-item"><span class="wallet-check" aria-hidden="true"></span><span>Global Swift Pay</span></li>
-        <li class="wallet-assets-item"><span class="wallet-check" aria-hidden="true"></span><span>Global Swift US</span></li>
-        <li class="wallet-assets-item"><span class="wallet-check" aria-hidden="true"></span><span>Freedom Pay</span></li>
-        <li class="wallet-assets-item"><span class="wallet-check" aria-hidden="true"></span><span>Quick wallet Pay</span></li>
+        <% supportedWallets.forEach(wallet => { %>
+          <li class="wallet-assets-item"><span class="wallet-check" aria-hidden="true"></span><span><%= wallet %></span></li>
+        <% }); %>
       </ul>
     </div>
 </section>

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Connect a wallet | Cardsequel</title>
+  <link rel="stylesheet" href="/vendors/feather/feather.css">
+  <link rel="stylesheet" href="/vendors/ti-icons/css/themify-icons.css">
+  <link rel="stylesheet" href="/vendors/css/vendor.bundle.base.css">
+  <link rel="stylesheet" href="/css/vertical-layout-light/style.css">
+  <link rel="shortcut icon" href="/images/favicon.png">
+  <style>
+    .connect-wallet-provider-icon {
+      display: flex;
+      width: 54px;
+      height: 54px;
+      flex: 0 0 54px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      background: #6eeb9d;
+      color: #17231b;
+      font-size: 24px;
+    }
+
+    .connect-wallet-provider-icon--logo {
+      overflow: hidden;
+      border: 1px solid #e8ebee;
+      background: #fff;
+    }
+
+    .connect-wallet-provider-icon--logo img {
+      width: 100%;
+      height: 100%;
+      padding: 6px;
+      border-radius: inherit;
+      object-fit: contain;
+    }
+
+    .connect-wallet-provider-initials {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: .04em;
+    }
+
+    .connect-wallet-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .connect-wallet-step:last-child {
+      margin-bottom: 0;
+    }
+
+    .connect-wallet-step__number {
+      display: flex;
+      width: 28px;
+      height: 28px;
+      flex: 0 0 28px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: #f2f4f6;
+      color: #343a40;
+      font-weight: 600;
+    }
+
+    /* Green "Active" badge, applies to cards rendered by wallet-directory.js */
+    .badge.badge-secondary.align-self-start.mb-3 {
+      background-color: #28a745;
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <div class="container-scroller">
+    <nav class="navbar col-lg-12 col-12 p-0 fixed-top d-flex flex-row">
+      <div class="text-center navbar-brand-wrapper d-flex align-items-center justify-content-center">
+        <a class="navbar-brand brand-logo mr-5" href="/"><img src="/images/logofull.png" class="mr-2" alt="Cardsequel"></a>
+        <a class="navbar-brand brand-logo-mini" href="/"><img src="/images/logo-mini.png" alt="Cardsequel"></a>
+      </div>
+      <div class="navbar-menu-wrapper d-flex align-items-center justify-content-end">
+        <button class="navbar-toggler navbar-toggler-right d-lg-none align-self-center" type="button" data-toggle="offcanvas" aria-label="Open navigation">
+          <span class="icon-menu"></span>
+        </button>
+        <ul class="navbar-nav navbar-nav-right">
+          <li class="nav-item nav-profile dropdown">
+            <a class="nav-link dropdown-toggle" data-toggle="dropdown" id="profileDropdown" aria-label="Account menu">
+              <img src="/images/faces/user.png" alt="profile">
+            </a>
+            <div class="dropdown-menu dropdown-menu-right navbar-dropdown" aria-labelledby="profileDropdown">
+              <a class="dropdown-item" href="/profile">
+                <i class="ti-user text-primary"></i>
+                Profile
+              </a>
+              <a class="dropdown-item" href="/users/logout">
+                <i class="ti-power-off text-primary"></i>
+                Logout
+              </a>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="container-fluid page-body-wrapper">
+      <%- include('./partials/dashboard-sidebar', { sidebarRole, activePage, user }) %>
+      <div class="main-panel">
+        <div class="content-wrapper">
+          <div class="row">
+            <div class="col-md-12 grid-margin">
+              <h3 class="font-weight-bold">Connect a wallet</h3>
+              <h6 class="font-weight-normal mb-0">Link an external wallet to view its balance alongside your card.</h6>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-12 grid-margin">
+              <section class="card" aria-labelledby="supported-wallets-title">
+                <div class="card-body">
+                  <h4 class="card-title" id="supported-wallets-title">Provider directory</h4>
+
+                  <div class="form-group">
+                    <label for="provider-search">Search by provider name, type or region.</label>
+                    <input class="form-control" id="provider-search" type="search" autocomplete="off" placeholder="For example, PayPal, Wise, or GB" aria-describedby="provider-search-help">
+                    <small class="form-text text-muted" id="provider-search-help">
+                      Bank directory coverage depends on your card version. If you don't see your bank or wallet, check with your provider for supported institutions.
+                    </small>
+                  </div>
+
+                  <div
+                    id="provider-directory-config"
+                    data-logo-dev-key="<%= logoDevPublishableKey %>"
+                    data-logo-dev-config-error="<%= logoDevConfigError %>"
+                    hidden
+                  ></div>
+                  <p class="small text-muted" id="provider-logo-status" role="status" aria-live="polite" hidden></p>
+                  <p class="text-muted" id="provider-directory-status" role="status" aria-live="polite" hidden>Loading provider directory…</p>
+                  <div class="row" id="provider-directory-results" role="list"></div>
+                  <div class="text-center mt-2">
+                    <button class="btn btn-light" id="provider-directory-more" type="button" hidden>Show more results</button>
+                  </div>
+                </div>
+              </section>
+            </div>
+
+            <div class="col-lg-5 grid-margin stretch-card">
+              <section class="card w-100" aria-labelledby="connection-steps-title">
+                <div class="card-body">
+                  <h4 class="card-title" id="connection-steps-title">About account linking</h4>
+                  <p class="card-description">Direct wallet connections are not active yet. When an authorized integration becomes available:</p>
+
+                  <div class="connect-wallet-step">
+                    <span class="connect-wallet-step__number" aria-hidden="true">1</span>
+                    <p class="mb-0">Authorize the connection using the provider's approved method.</p>
+                  </div>
+                  <div class="connect-wallet-step">
+                    <span class="connect-wallet-step__number" aria-hidden="true">2</span>
+                    <p class="mb-0">Allow read-only access to the balance needed for display.</p>
+                  </div>
+                  <div class="connect-wallet-step">
+                    <span class="connect-wallet-step__number" aria-hidden="true">3</span>
+                    <p class="mb-0">Review the connection status here.</p>
+                  </div>
+                </div>
+              </section>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-12">
+              <div class="alert alert-info" role="note">
+                <i class="ti-info-alt mr-2" aria-hidden="true"></i>
+                This directory does not connect to providers or retrieve balances. Never enter your provider password here. <a href="/wallet">View wallet information</a>.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="/vendors/js/vendor.bundle.base.js"></script>
+  <script src="/js/off-canvas.js"></script>
+  <script src="/js/hoverable-collapse.js"></script>
+  <script src="/js/template.js"></script>
+  <script src="/js/wallet-directory.js"></script>
+  <script>
+    /* Re-label provider cards after wallet-directory.js renders/re-renders them,
+       so the badge reads "Active" (green, via CSS) and the button reads "Connect wallet". */
+    (function () {
+      var results = document.getElementById('provider-directory-results');
+      if (!results) return;
+
+      function relabel(root) {
+        root.querySelectorAll('.badge.badge-secondary.align-self-start.mb-3').forEach(function (el) {
+          if (el.textContent.trim() !== 'Active') el.textContent = 'Active';
+        });
+        root.querySelectorAll('.btn.btn-outline-primary.btn-sm.mt-auto').forEach(function (el) {
+          if (el.textContent.trim() !== 'Connect wallet') el.textContent = 'Connect wallet';
+        });
+      }
+
+      relabel(results);
+
+      new MutationObserver(function (mutations) {
+        mutations.forEach(function (m) {
+          m.addedNodes.forEach(function (node) {
+            if (node.nodeType === 1) relabel(node);
+          });
+        });
+      }).observe(results, { childList: true, subtree: true });
+    })();
+  </script>
+</body>
+</html>
